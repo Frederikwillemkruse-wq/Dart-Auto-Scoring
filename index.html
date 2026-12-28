@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dart Auto Scoring</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>🎯 Dart Auto Scoring</h1>
+  <nav>
+    <button id="tab-play" class="tab active">Spiel</button>
+    <button id="tab-camera" class="tab">Kamera</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ SPIEL ============ -->
+  <section id="screen-play" class="screen">
+    <div id="setup" class="card">
+      <h2>Neues Spiel</h2>
+      <div class="row">
+        <label>Modus
+          <select id="mode">
+            <option value="x01" selected>X01 (301/501/701)</option>
+            <option value="clock">Around the Clock</option>
+            <option value="shanghai">Shanghai</option>
+          </select>
+        </label>
+        <label id="startScoreLabel">Startpunkte
+          <select id="startScore">
+            <option>301</option>
+            <option selected>501</option>
+            <option>701</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Spieler
+          <select id="playerCount">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+        <label class="checkbox"><input type="checkbox" id="doubleOut" checked> Double Out</label>
+      </div>
+      <div class="row" id="nameRow"></div>
+      <button id="startGame" class="primary">Spiel starten</button>
+      <p class="hint">Kamera-Erkennung: vorher im Tab „Kamera" starten und kalibrieren.</p>
+    </div>
+
+    <div id="play" class="hidden">
+      <div id="scoreboard"></div>
+      <div id="turnInfo" class="card"></div>
+      <div id="banner" class="hidden"></div>
+      <div class="row">
+        <button id="undo" class="primary">↩ Dart zurücknehmen</button>
+        <button id="endGame">Spiel beenden</button>
+      </div>
+      <div id="manual" class="card">
+        <h3>Manuelle Eingabe</h3>
+        <div id="manualPrefix" class="row">
+          <button data-mult="1" class="mult active">Single</button>
+          <button data-mult="2" class="mult">Double</button>
+          <button data-mult="3" class="mult">Triple</button>
+        </div>
+        <div id="manualPad"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KAMERA ============ -->
+  <section id="screen-camera" class="screen hidden">
+    <div class="card">
+      <h2>Kamera</h2>
+      <div class="row">
+        <button id="camStart" class="primary">Kamera starten</button>
+        <button id="camStop" class="hidden">Stopp</button>
+        <span id="camStatus" class="status"></span>
+      </div>
+    </div>
+
+    <div id="videoWrap" class="hidden">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>Kalibrierung</h3>
+      <ol class="hint">
+        <li>„Kalibrieren" antippen</li>
+        <li>Mitte des Boards antippen</li>
+        <li>Äußeren Rand des Doppelrings antippen (_board-Kante der Wertungszone)</li>
+        <li>Kontrollkreis muss auf dem Board liegen – sonst wiederholen</li>
+      </ol>
+      <div class="row">
+        <button id="calibrate" class="primary">Kalibrieren</button>
+        <span id="calStatus" class="status"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Erkennung</h3>
+      <label class="checkbox"><input type="checkbox" id="autoCount" checked> Erkannte Darts automatisch zählen</label>
+      <label class="checkbox"><input type="checkbox" id="autoSpeak" checked> Ergebnis ansagen</label>
+      <div class="row"><span id="detStatus" class="status"></span></div>
+      <div id="lastHits"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/board.js"></script>
+<script src="js/games.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+:root {
+  --bg: #12141a;
+  --card: #1c202b;
+  --card2: #242a38;
+  --text: #e8eaf0;
+  --muted: #8b93a7;
+  --accent: #4f8cff;
+  --good: #37c978;
+  --bad: #ff5a5a;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: 40px;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(18, 20, 26, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #2a3040;
+}
+
+h1 { font-size: 17px; margin: 0; white-space: nowrap; }
+h2, h3 { margin: 0 0 10px; font-size: 16px; }
+
+nav { display: flex; gap: 6px; }
+
+.tab {
+  background: var(--card2);
+  color: var(--muted);
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tab.active { background: var(--accent); color: #fff; }
+
+main { padding: 14px; max-width: 720px; margin: 0 auto; }
+.screen > * + * { margin-top: 12px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid #2a3040;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+select, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--card2);
+  border: 1px solid #333a4d;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+button { cursor: pointer; border: 0; font-weight: 600; }
+button.primary { background: var(--accent); color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+
+.mult { padding: 6px 12px; border-radius: 999px; background: var(--card2); color: var(--muted); }
+.mult.active { background: var(--accent); color: #fff; }
+
+#manualPad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+#manualPad button { padding: 10px 4px; font-size: 15px; }
+
+#scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.player {
+  background: var(--card);
+  border: 1px solid #2a3040;
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+.player.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.player .name { color: var(--muted); font-size: 13px; }
+.player .score { font-size: 34px; font-weight: 700; line-height: 1.2; }
+.player .sub { font-size: 12px; color: var(--muted); }
+.player .done { color: var(--good); font-weight: 700; }
+
+#turnInfo { text-align: center; }
+#turnInfo .darts { display: flex; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+#turnInfo .dart {
+  background: var(--card2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#turnInfo .dart.empty { color: var(--muted); font-weight: 400; }
+
+#banner {
+  padding: 14px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 700;
+  font-size: 17px;
+}
+#banner.win { background: rgba(55, 201, 120, .16); color: var(--good); }
+#banner.bust { background: rgba(255, 90, 90, .14); color: var(--bad); }
+
+.status { font-size: 13px; color: var(--muted); }
+
+.hint { font-size: 13px; color: var(--muted); }
+.hint ol, .hint ul { margin: 4px 0 0 18px; padding: 0; }
+.hint li { margin: 3px 0; }
+
+.hidden { display: none !important; }
+
+#videoWrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid #2a3040;
+}
+#video { display: block; width: 100%; }
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#lastHits { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+#lastHits .hit {
+  display: flex;
+  justify-content: space-between;
+  background: var(--card2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+#lastHits .hit .when { color: var(--muted); font-size: 12px; }
